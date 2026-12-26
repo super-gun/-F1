@@ -98,7 +98,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:9px 12px;bor
 <div class="logo">APEX <b>GP</b></div>
 <div class="who"><span class="panel chip" id="cName"></span><span class="panel chip" id="cTier"></span><span class="panel chip coin" id="cCoin"></span><button class="btn ghost" id="logout">로그아웃</button></div>
 </div>
-<nav id="nav"><button data-v="play" class="on">레이스</button><button data-v="event">이벤트</button><button data-v="career">커리어</button><button data-v="friend">친구 방</button><button data-v="maps">맵 35</button><button data-v="shop">상점</button><button data-v="garage">강화</button><button data-v="record">기록</button><button data-v="set">설정</button></nav>
+<nav id="nav"><button data-v="play" class="on">레이스</button><button data-v="event">이벤트</button><button data-v="career">커리어</button><button data-v="friend">친구 방</button><button data-v="maps">맵 35</button><button data-v="shop">상점</button><button data-v="garage">강화</button><button data-v="record">기록</button><button data-v="code">코드</button><button data-v="set">설정</button></nav>
 <div id="view"></div>
 </section>
 
@@ -171,7 +171,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:9px 12px;bor
 <div class="o" id="lights"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="o" id="banner"></div>
 <div class="pad" style="left:12px"><button data-k="l" aria-label="왼쪽">◀</button><button data-k="r" aria-label="오른쪽">▶</button></div>
-<div class="pad" style="right:12px"><button data-k="b">브레이크</button><button data-k="n">부스트</button><button data-k="g" class="p">가속</button></div>
+<div class="pad" style="right:12px"><button data-k="b">브레이크</button><button data-k="n">부스트</button></div>
 </section>
 
 <!-- 결과 -->
@@ -215,11 +215,11 @@ const WIN_COIN=50,NEED=30;
 const SKILLS=[['니트로 대시','즉시 속도 +54km/h',300,18,0,{dash:15}],['터보','4초간 최고 속도 +15%',350,22,4,{spd:1.15}],['로켓 가속','5초간 가속 2.5배',300,20,5,{acc:2.5}],['슬릭 그립','6초간 코너링 +35%',400,25,6,{turn:1.35}],['카본 브레이크','8초간 제동력 1.8배',250,20,8,{brake:1.8}],
 ['실드','8초간 파손 없음',600,40,8,{shield:1}],['응급 수리','파손 -30%',700,60,0,{heal:30}],['부품 복구','고장 부품 1개 복구',800,60,0,{fix:1}],['ERS 충전','부스트 게이지 100%',450,35,0,{full:1}],['ERS 재생','6초간 게이지 빠른 충전',400,30,6,{regen:.15}],
 ['오프로드 타이어','8초간 잔디 감속 없음',250,25,8,{off:1}],['서스펜션','10초간 요철 감속 없음',200,20,10,{susp:1}],['고스트','6초간 잔디·요철 감속과 트랙 리밋 무시',350,30,6,{off:1,susp:1,free:1}],['EMP','3초간 모든 AI 감속',900,50,3,{emp:.6}],['타깃 재머','앞차를 4초간 크게 감속',700,35,4,{jam:.45}],
-['리밋 패스','10초간 트랙 리밋 무시',200,30,10,{free:1}],['오토 파일럿','5초간 코너 조향 자동 보조',550,35,5,{auto:1}],['슬립스트림','6초간, 앞차 가까이에서 속도 +25%',350,20,6,{slip:1.25}],['오버드라이브','6초간 속도 +25%, 파손 +8%',500,30,6,{spd:1.25,cost:8}],['최후의 질주','부품 고장 시에만: 6초간 속도·가속 증가',450,30,6,{rage:1,spd:1.2,acc:2}]];
-const EMO=['🚀','🔥','⚡','🧲','🛑','🛡️','🩹','🔧','🔋','♻️','🌿','🪨','👻','💥','📡','🎫','🤖','💨','☠️','🦅'];
+['리밋 패스','10초간 트랙 리밋 무시',200,30,10,{free:1}],['오토 파일럿','5초간 코너 조향 자동 보조',550,35,5,{auto:1}],['슬립스트림','6초간, 앞차 가까이에서 속도 +25%',350,20,6,{slip:1.25}],['오버드라이브','6초간 속도 +25%, 파손 +8%',500,30,6,{spd:1.25,cost:8}],['최후의 질주','부품 고장 시에만: 6초간 속도·가속 증가',450,30,6,{rage:1,spd:1.2,acc:2}],['전체 복구','모든 고장 부품 복구 및 파손 0%',1200,45,0,{healAll:1}]];
+const EMO=['🚀','🔥','⚡','🧲','🛑','🛡️','🩹','🔧','🔋','♻️','🌿','🪨','👻','💥','📡','🎫','🤖','💨','☠️','🦅','🛠️'];
 function useSkill(n){const R=race;if(!R||R.t<0)return;const P=R.P,id=me.d.equip[n];if(id==null||P.fin||P.pit)return;if(R.cfg.mode==='room')return banner('친구전에서는 스킬을 쓸 수 없어요');
  const [name,,,cd,dur,e]=SKILLS[id];if(R.cd[n]>R.t)return;if(e.rage&&!P.broken.length)return banner('고장 난 부품이 있을 때만 가능');R.cd[n]=R.t+cd;banner(EMO[id]+' '+name+'!');
- if(e.dash)P.v+=e.dash;if(e.heal){P.dmg=Math.max(0,P.dmg-e.heal);while(P.broken.length&&P.dmg<15+(P.broken.length-1)*20)P.broken.pop()}if(e.fix)P.broken.pop();if(e.full&&!P.broken.includes('부스터'))P.ers=1;if(e.cost)damage(e.cost);
+ if(e.dash)P.v+=e.dash;if(e.heal){P.dmg=Math.max(0,P.dmg-e.heal);while(P.broken.length&&P.dmg<40+(P.broken.length-1)*25)P.broken.pop()}if(e.fix)P.broken.pop();if(e.healAll){P.dmg=0;P.broken=[];}if(e.full&&!P.broken.includes('부스터'))P.ers=1;if(e.cost)damage(e.cost);
  const ahead=R.cars.filter(c=>c!==P&&!c.out&&prog(c)>prog(P)).sort((a,b)=>prog(a)-prog(b))[0];
  if(e.emp)for(const c of R.cars)if(c!==P){c.slowT=dur;c.slow=e.emp}if(e.jam&&ahead){ahead.slowT=dur;ahead.slow=e.jam}
  if(dur)R.act.push({e,end:R.t+dur})}
@@ -325,7 +325,7 @@ function setView(v){view=v;const d=me.d;
   +card('1 대 1 AI 대결','라이벌 AI 한 명과 맞붙어요.','<button class="btn" data-a="duel">대결</button>')
   +card('맵은 랜덤','매칭할 때마다 35개 서킷 중 하나가 뽑혀요.')
   +card('핸들 보조: '+(d.assist?'켜짐':'꺼짐'),'켜면 코너에서 차가 살짝 따라 돌아요.','<button class="btn ghost" data-a="assist">바꾸기</button>')
-  +card('조작법','C 시점 전환 · ↑/W 가속 · ↓/S 브레이크 · ←→/AD 핸들 · Shift/Space 부스트 (게이지가 가득 찼을 때 누르면 쇼크웨이브). 휴대폰은 화면 버튼.');
+  +card('조작법','가속은 자동! C 시점 전환 · ↓/S 브레이크 · ←→/AD 핸들 · Shift/Space 부스트 (게이지가 가득 찼을 때 누르면 쇼크웨이브). 휴대폰은 화면 버튼.');
  }else if(v==='maps'){
   h=card('서킷 35개','눌러서 AI 5명과 연습 주행을 해요.')+'<div class="grid">'+TRACKS.map(t=>`<div class="panel item" style="border-color:${hex(t.sky)}88"><h3>${t.n}</h3><div style="font-size:12px;color:var(--gold)">${trackTag(t)}</div><div style="font-size:12px;color:#9aa3ba">${d.best['n'+t.id]?'베스트 '+fmt(d.best['n'+t.id]):'기록 없음'}</div><button class="btn ghost" data-a="drive" data-i="${t.id}">주행</button></div>`).join('')+'</div>';
  }else if(v==='friend'){h=roomHTML();
@@ -334,12 +334,16 @@ function setView(v){view=v;const d=me.d;
   for(let i=1;i<=30;i++)h+=`<button data-a="stage" data-i="${i}" class="${i<d.stage?'done':''}" ${i>d.stage?'disabled':''}>${i}</button>`;
   h+='</div>';
  }else if(v==='shop'){
-  h='<div class="cls"><button data-a="cls" data-i="K" class="'+(shopCl==='K'?'on':'')+'">스킬 <small>20개</small></button>'+Object.entries(CLASSES).map(([k,o])=>`<button data-a="cls" data-i="${k}" class="${k===shopCl?'on':''}">${k==='L'?'⭐ 한정판':k} <small>${o.n}대</small></button>`).join('')+'</div>';
+  h='<div class="cls"><button data-a="cls" data-i="K" class="'+(shopCl==='K'?'on':'')+'">스킬 <small>21개</small></button>'+Object.entries(CLASSES).map(([k,o])=>`<button data-a="cls" data-i="${k}" class="${k===shopCl?'on':''}">${k==='L'?'⭐ 한정판':k} <small>${o.n}대</small></button>`).join('')+'</div>';
   if(skinCar){const c=carById(skinCar),own=d.own.includes(c.id),sd=skinData(c.id);
    h+=card(c.n+' 스킨',own?'사진을 누르면 미리 볼 수 있어요.':'차를 먼저 사야 스킨을 살 수 있어요.','<button class="btn ghost" data-a="skins" data-i="">닫기</button>')
    +'<div class="grid">'+SKINS.map((k,n)=>{const has=sd.own.includes(n),on=sd.sel===n;return `<div class="panel item"><img alt="${k.n}" data-a="peek" data-i="${n}" src="${thumb(skinned(c,n))}"><h3>${k.n}</h3><button class="btn ${has?'ghost':'gold'}" data-a="skin" data-i="${n}" ${!own||on?'disabled':''}>${on?'적용 중':has?'적용':'● '+k.price}</button></div>`}).join('')+'</div>'}
   if(shopCl==='K')h+=card('스킬 장착 '+d.equip.length+'/2','레이스에서 첫 번째는 Q, 두 번째는 E 키(또는 화면 버튼)로 사용해요.')+'<div class="grid">'+SKILLS.map(([n,desc,price,cd],k)=>{const own=d.skills.includes(k),on=d.equip.includes(k);return `<div class="panel item"><div style="font-size:34px">${EMO[k]}</div><h3>${n}</h3><div style="font-size:12px;color:#9aa3ba">${desc} · 대기 ${cd}초</div><button class="btn ${own?'ghost':'gold'}" data-a="skill" data-i="${k}">${on?'장착 해제':own?'장착':'● '+price}</button></div>`}).join('')+'</div>';
   else h+='<div class="grid">'+CARS.filter(c=>c.cl===shopCl).map(c=>{const own=d.own.includes(c.id);return `<div class="panel item" style="border-color:${c.tyre}55"><img alt="${c.n}" data-a="look" data-i="${c.id}" src="${thumb(skinned(c,(d.skins[c.id]||{}).sel))}"><h3>${c.n}</h3><div style="font-size:12px;color:#9aa3ba">최고 ${Math.round(c.v*3.6)}km/h · 가속 ${c.a.toFixed(1)} · 그립 ${Math.round(c.g*100)}</div><button class="btn ${own?'ghost':'gold'}" data-a="car" data-i="${c.id}" ${d.car===c.id||(!own&&c.cl==='L')?'disabled':''}>${d.car===c.id?'사용 중':own?'선택':c.cl==='L'?'🔒 이벤트에서 획득 예정':byCard(c)?`카드 ${d.cards[c.id]||0}/${NEED}`:c.price?'● '+c.price.toLocaleString():'무료'}</button><button class="btn ghost" data-a="skins" data-i="${c.id}">스킨 3종</button></div>`}).join('')+'</div>';
+ }else if(v==='code'){
+  h=card('코드 입력','특별 코드를 입력하고 보상을 받으세요.')
+  +`<div class="panel item"><input class="fld" id="cheatInput" placeholder="코드 입력 (예: 제작자, 무한코인, 업그레이드, 스킬파워)" autocomplete="off"><button class="btn gold" data-a="redeem">코드 적용</button></div>`
+  +card('사용 가능한 코드','• 제작자: 모든 자동차 해금<br>• 무한코인: 코인 999,999,999 지급<br>• 업그레이드: 보유한 모든 차량 풀업<br>• 스킬파워: 모든 스킬 해금');
  }else if(v==='set'){
   const inp=(id,ph,type,max)=>`<input class="fld" id="${id}" type="${type}" placeholder="${ph}" aria-label="${ph}" maxlength="${max||40}" autocomplete="off">`;
   h=guest?card('게스트는 바꿀 계정이 없어요','로그아웃한 뒤 회원가입을 하면 닉네임과 비밀번호를 바꿀 수 있어요.')
@@ -384,6 +388,25 @@ $('view').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)ret
  else if(a==='saveName')changeName();
  else if(a==='mission')startMission(i[0],+i.slice(1));
  else if(a==='savePw')changePw();
+ else if(a==='redeem'){
+  const code=$('cheatInput').value.trim();
+  if(code==='제작자'){
+   d.own=[...new Set(d.own.concat(CARS.map(c=>c.id)))];
+   toast('🎉 모든 자동차가 해금되었습니다!');
+  }else if(code==='무한코인'){
+   d.coin=999999999;
+   toast('💰 코인이 무한(999,999,999)이 되었습니다!');
+  }else if(code==='업그레이드'){
+   for(const id of d.own)d.lvs[id]={eng:10,acc:10,grip:10,ers:10};
+   toast('⚡ 보유한 모든 차량이 풀업되었습니다!');
+  }else if(code==='스킬파워'){
+   d.skills=SKILLS.map((_,k)=>k);
+   toast('✨ 모든 스킬이 해금되었습니다!');
+  }else{
+   return toast('올바른 코드가 아니에요');
+  }
+  save();setView('code');
+ }
  else if(a==='look'){showcase(carById(i));toast(carById(i).n+' 미리보기')}
  else if(a==='car'){const c=carById(i);if(!d.own.includes(i)){if(c.cl==='L')return toast('나중에 이벤트에서 얻을 수 있어요');if(byCard(c)){toast('이벤트에서 카드 30장을 모으면 해금돼요');return setView('event')}if(d.coin<c.price)return toast('코인이 부족해요');d.coin-=c.price;d.own.push(i);toast(c.n+' 구매!')}d.car=i;save();if(net)net.set({car:i,skin:(d.skins[i]||{}).sel||0});setView(view);showcase()}
  else if(a==='up'){if(enhancing)return;const lv=lvOf(garCar),l=lv[i];if(!d.part&&d.coin<cost(l))return toast('코인이 부족해요');
@@ -685,8 +708,8 @@ let bt;function banner(t){$('banner').textContent=t;clearTimeout(bt);bt=setTimeo
 const prog=c=>(c.lap-1)*N+c.i;
 const ranking=()=>[...race.cars].sort((a,b)=>(!!a.out-!!b.out)||(a.out&&(a===race.P?1:b===race.P?-1:0))||(a.fin?a.ft:1e9)-(b.fin?b.ft:1e9)||prog(b)-prog(a));
 const FAILS=['부스터','브레이크','엔진','프런트 윙'];
-function damage(n,c=race.P){const R=race;if(c===R.P){if(R.act.some(a=>a.e.shield&&a.end>R.t))return;}if(c.hitT>R.t||c.fin||c.remote)return;c.hitT=R.t+.8;c.dmg=Math.min(100,c.dmg+n);if(c===R.P)R.hurt=true;let part='';
- while(c.broken.length<4&&c.dmg>=15+c.broken.length*20){const left=FAILS.filter(p=>!c.broken.includes(p));part=left[Math.random()*left.length|0];c.broken.push(part);if(c===R.P)banner(part+' 고장!')}
+function damage(n,c=race.P){const R=race;if(c===R.P){if(R.act.some(a=>a.e.shield&&a.end>R.t))return;}if(c.hitT>R.t||c.fin||c.remote)return;c.hitT=R.t+1.5;c.dmg=Math.min(100,c.dmg+n);if(c===R.P)R.hurt=true;let part='';
+ while(c.broken.length<4&&c.dmg>=40+c.broken.length*25){const left=FAILS.filter(p=>!c.broken.includes(p));part=left[Math.random()*left.length|0];c.broken.push(part);if(c===R.P)banner(part+' 고장!')}
  if(c.dmg>=100)retire(c);else if(c===R.P&&!part)banner('충돌 '+Math.round(c.dmg)+'%')}
 function retire(c){const R=race;c.out=true;c.fin=1;c.ft=1e6-prog(c);c.v=0;c.m.visible=false;
  if(c===R.P){c.pit=null;R.wait=2.5;banner('주행 불가 · 리타이어')}else banner(c.name+' 리타이어')}
@@ -708,7 +731,7 @@ function step(dt){
  if($('lights').style.display!=='none'){$('lights').style.display='none';banner('GO!')}
  // 플레이어
  if(!P.pit&&!P.fin&&!P.out&&P.lap>=1&&P.i>=N-75&&P.i<N-30&&(P.req||P.off>HW+1.5))P.pit={f:P.i-N,off:P.off};
- const has=p=>P.broken.includes(p),gas=keys.g&&!P.fin,press=keys.n&&!P.nPrev;P.nPrev=!!keys.n;
+ const has=p=>P.broken.includes(p),gas=!P.fin,press=keys.n&&!P.nPrev;P.nPrev=!!keys.n;
  if(has('부스터')){P.shock=0;P.ers=0;if(press)banner('부스터 고장')}
  if(press&&!has('부스터')&&P.ers>=.999&&P.shock<=0&&!P.fin)shockwave();
  const shock=P.shock>0&&!P.fin,boost=shock||(!has('부스터')&&keys.n&&P.ers>0.02&&!P.fin),fx=R.fx=skillFx(),off=!fx.off&&Math.abs(P.off)>HW+1.4;if(fx.regen&&!has('부스터'))P.ers=Math.min(1,P.ers+fx.regen*dt);
@@ -722,12 +745,12 @@ function step(dt){
  if(P.fin)P.v-=20*dt;
  P.v=Math.max(0,P.v);
  const rough=!fx.susp&&H[P.i]>.02;if(rough&&P.v>50)P.v-=14*dt;
- P.h+=steer*clamp(P.v/14,0,1)*(1.85-clamp(P.v/100,0,1)*.7)*P.grip*(has('프런트 윙')?.6:1)*(fx.turn||1)*(rough?.85:1)*dt;
+ P.h+=steer*clamp(P.v/10,0,1)*(2.45-clamp(P.v/120,0,1)*.45)*P.grip*(has('프런트 윙')?.6:1)*(fx.turn||1)*(rough?.85:1)*dt;
  if(me.d.assist||fx.auto){const k=(P.i+2+Math.round(P.v/14))%N,want=Math.atan2(tans[k].x,tans[k].z)+(steer?0:clamp(P.off*.025,-.35,.35));const diff=Math.atan2(Math.sin(want-P.h),Math.cos(want-P.h));
-  P.h+=clamp(diff,-.8,.8)*dt*(steer?.5:3.2)*clamp(P.v/20,0,1)}
+  P.h+=clamp(diff,-.8,.8)*dt*(steer?1.2:4.2)*clamp(P.v/20,0,1)}
  P.x+=Math.sin(P.h)*P.v*dt;P.z+=Math.cos(P.h)*P.v*dt;
  locate(P);
- if(Math.abs(P.off)>WALL-1.2){const t=tans[P.i],hit=Math.abs(Math.sin(P.h-Math.atan2(t.x,t.z)))*P.v;if(hit>3)damage(8+hit*1.2);const o=Math.sign(P.off)*(WALL-1.2),push=P.off-o;P.x+=t.z*push;P.z-=t.x*push;P.off=o;
+ if(Math.abs(P.off)>WALL-1.2){const t=tans[P.i],hit=Math.abs(Math.sin(P.h-Math.atan2(t.x,t.z)))*P.v;if(hit>12)damage(2+hit*0.3);const o=Math.sign(P.off)*(WALL-1.2),push=P.off-o;P.x+=t.z*push;P.z-=t.x*push;P.off=o;
   const want=Math.atan2(t.x,t.z);P.h+=Math.atan2(Math.sin(want-P.h),Math.cos(want-P.h))*Math.min(1,dt*6);P.v*=1-dt*1.2}
  }else if(P.pit)pitDrive(dt);
  const fl=P.m.userData.flame;fl.visible=!!boost;fl.material.color.set(shock?0xc04bff:0x22e0ff);fl.scale.set(shock?2.4:1,shock?2.6+Math.random():1,shock?2.4:1);fl.position.z=shock?-4:-2.9;
@@ -743,7 +766,7 @@ function step(dt){
   const boost=c.shock>0&&!c.fin?1.28:1,fl=c.m.userData.flame;fl.visible=boost>1;if(boost>1){fl.material.color.set(0xc04bff);fl.scale.set(2.4,2.6+Math.random(),2.4);fl.position.z=-4}
   let target=c.max*boost;for(let k=0;k<46;k+=2){const cv=cur[(i+k)%N];if(cv>1e-4)target=Math.min(target,Math.sqrt(c.corner*1.4/cv+72*k*trackLen/N))}if(H[i]>.02)target*=.93;
   if(bad('엔진'))target*=.6;if(bad('브레이크'))target=Math.min(target,c.max*.55);if(bad('프런트 윙')&&curv>.006)target*=.75;
-  if(!c.fin&&curv>.02&&Math.random()<dt*.002)damage(20,c);if(c.out)continue;
+  if(!c.fin&&curv>.02&&Math.random()<dt*.0005)damage(20,c);if(c.out)continue;
   const gap=prog(c)-prog(P);if(gap<-40)target*=1.07;
   if(c.fin)target=40;
   if(c.slowT>0){c.slowT-=dt;target*=c.slow}
@@ -785,7 +808,7 @@ function telemetry(){const R=race,P=R.P,q=R.q,lt=Math.max(0,R.t-P.lapStart),F=v=
  $('ersN').textContent=P.broken.includes('부스터')?'고장':Math.round(P.ers*100)+'%';
  const used=Math.max(0,prog(P))/N;$('wear').textContent=Math.max(40,99-used*3|0);$('fuel').textContent=Math.max(0,40-used*1.8).toFixed(1);
  [...$('tyres').children].forEach((e,i)=>e.textContent=Math.round(70+P.v/12+Math.abs(P.steer)*(i%2?9:5))+'°');
- q.log.push([keys.g?1:0,keys.b?1:0,P.steer]);if(q.log.length>125)q.log.shift();
+ q.log.push([!P.fin?1:0,keys.b?1:0,P.steer]);if(q.log.length>125)q.log.shift();
  const g=$('tc').getContext('2d');g.clearRect(0,0,250,80);g.lineWidth=2;
  for(const [k,c,f] of [[0,'#2f8',v=>62-v*56],[1,'#f45',v=>64-v*56],[2,'#2df',v=>72-v*14]]){g.strokeStyle=c;g.beginPath();q.log.forEach((v,x)=>x?g.lineTo(x*2,f(v[k])):g.moveTo(0,f(v[k])));g.stroke()}}
 function hud(){telemetry();
